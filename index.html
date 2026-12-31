@@ -59,6 +59,7 @@ body:has(#cover:not(.gone))>:not(#cover,#bg,.fall,script){visibility:hidden}
 <div class="ribbon" aria-hidden="true"></div>
 <div id="grid"></div>
 <div class="ribbon" aria-hidden="true"></div>
+<p id="lock" class="glass" style="max-width:440px;margin:24px auto;padding:20px">🔒 Final surprise: <b id="got">0</b> of 12 letters opened</p>
 <section id="surprise" class="glass" style="max-width:580px;margin:32px auto;padding:30px" hidden>
 <h2>One Last Secret: My Promise ♡</h2>
 <p>You opened all twelve, so here is the one thing I saved for the end.</p>
@@ -100,7 +101,7 @@ let opened=[]; // every visit starts with all envelopes sealed
 function track(type,letter){if(db)db.from('website_events').insert({session_id:sid,event_type:type,letter:letter??null}).then(({error})=>{if(error)console.warn('track failed:',error.message)})}
 function hearts(){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fall';s.textContent=['♡','🌸','♥'][i%3];s.style.left=Math.random()*96+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.append(s);setTimeout(()=>s.remove(),7000)}}
 function grid(){$('grid').innerHTML=L.map((l,i)=>`<button class="card glass ${opened.includes(i)?'done':''}" data-i="${i}"><div class="env" style="--c:${C[i%6]}"><div class="flap"></div><div class="seal">♡</div><span class="flower">✿</span><span class="stamp">${i+1}</span></div><b>${l[0]}</b><span class="hint">Break the seal</span></button>`).join('');
-if(opened.length===12)$('turn').style.display='block'}
+$('got').textContent=opened.length}
 let timers=[],busy=false;
 function stage(color,html,after){const s=$('stage');timers.forEach(clearTimeout);
 s.innerHTML=`<button id="big" aria-label="Break the seal"><div class="env" style="--c:${color}"><div class="slip"></div><div class="flap"></div><div class="seal">♡</div></div><span class="hint glass">Tap to break the seal ♡</span></button><div class="paper">${html}<button class="btn" id="close">Close</button></div>`;
@@ -108,7 +109,7 @@ s.style.display='block';s.scrollTop=0;
 timers=[];$('big').onclick=()=>{$('big').onclick=null;$('big').classList.add('open');timers=[setTimeout(()=>{$('big').style.display='none';s.querySelector('.paper').style.display='block';hearts();after&&after()},1700)]};
 $('close').onclick=close_;
 $('big').focus();s.onclick=e=>{if(e.target===s)close_()}}
-function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;hearts();$('surprise').hidden=false;track('surprise_opened');$('surprise').scrollIntoView({behavior:'smooth'})}}
+function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;hearts();$('lock').hidden=true;$('surprise').hidden=false;track('surprise_opened');$('surprise').scrollIntoView({behavior:'smooth'})}}
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,l=L[i];track('envelope_opened',i+1);
 stage(C[i%6],`<h2>${l[0]}: ${l[1]}</h2>`+l[2].split('\n\n').map(p=>`<p>${p}</p>`).join(''),()=>{track('letter_viewed',i+1);if(!opened.includes(i)){opened.push(i);grid();if(opened.length===12)track('all_opened')}})};
 $('replyEnv').onclick=()=>{track('reply_opened');
