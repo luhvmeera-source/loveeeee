@@ -110,8 +110,8 @@ let started=false;$('m').value=store.get('draft')||'';
 const count=()=>$('count').textContent=$('m').value.length+' characters';count();
 $('m').oninput=()=>{count();store.set('draft',$('m').value);if(!started){started=true;track('writing_started')}};
 $('f').onsubmit=async e=>{e.preventDefault();const content=$('m').value.trim();if(!content)return;$('send').disabled=true;
-let failed=true;try{if(db)failed=(await db.from('love_letters').insert({session_id:sid,title:$('t').value.trim(),sender:$('n').value.trim(),content})).error}catch(x){}
-if(failed){$('send').disabled=false;$('err').textContent='Your letter was not sent. It is still here, so please check your connection and try again.';return}
+let failed=true;try{if(db)failed=(await db.from('love_letters').insert({session_id:sid,title:$('t').value.trim(),sender:$('n').value.trim(),content})).error}catch(x){failed=x}
+if(failed){$('send').disabled=false;$('err').textContent='Your letter was not sent. It is still here, so please check your connection and try again.'+(failed.message?' ('+failed.message+')':'');return}
 store.set('draft','');track('message_sent');hearts();
 $('f').parentNode.innerHTML='<h2>Your letter has found its way to me ♡</h2><p>Thank you for sharing your heart with me. I can\'t wait to read every word.</p><button class="btn" id="more">Write another letter ♡</button><button class="btn" id="close">Close</button>';$('close').onclick=close_;$('more').onclick=()=>$('replyEnv').click()}})};
 $('write').onclick=()=>$('replyEnv').click();grid();track('visit');
