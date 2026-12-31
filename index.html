@@ -89,7 +89,7 @@ const C=['#F6DCE5','#E6DDF5','#DCEAF6','#F7EDCF','#DCEEE4','#F5DFD2'];
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let sid=store.get('sid');if(!sid){sid=crypto.randomUUID();store.set('sid',sid)}
-let opened=[];try{opened=JSON.parse(store.get('opened'))||[]}catch(e){}
+let opened=[]; // every visit starts with all envelopes sealed
 function track(type,letter){if(db)db.from('website_events').insert({session_id:sid,event_type:type,letter:letter??null}).then(()=>{})}
 function hearts(){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fall';s.textContent=['♡','🌸','♥'][i%3];s.style.left=Math.random()*96+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.append(s);setTimeout(()=>s.remove(),7000)}}
 function grid(){$('grid').innerHTML=L.map((l,i)=>`<button class="card glass ${opened.includes(i)?'done':''}" data-i="${i}"><div class="env" style="--c:${C[i%6]}"><div class="flap"></div><div class="seal">♡</div><span class="flower">✿</span><span class="stamp">${i+1}</span></div><b>${l[0]}</b><span class="hint">Break the seal</span></button>`).join('');
@@ -101,9 +101,9 @@ s.style.display='block';s.scrollTop=0;
 timers=[];$('big').onclick=()=>{$('big').onclick=null;$('big').classList.add('open');timers=[setTimeout(()=>{$('big').style.display='none';s.querySelector('.paper').style.display='block';hearts();after&&after()},1700)]};
 $('close').onclick=close_;
 $('big').focus();s.onclick=e=>{if(e.target===s)close_()}}
-function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;if(!store.get('surprise')){store.set('surprise',1);hearts()}$('turn').style.display='block';track('surprise_opened');$('turn').scrollIntoView({behavior:'smooth'})}}
+function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;hearts();$('turn').style.display='block';track('surprise_opened');$('turn').scrollIntoView({behavior:'smooth'})}}
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,l=L[i];track('envelope_opened',i+1);
-stage(C[i%6],`<h2>${l[0]}: ${l[1]}</h2>`+l[2].split('\n\n').map(p=>`<p>${p}</p>`).join(''),()=>{track('letter_viewed',i+1);if(!opened.includes(i)){opened.push(i);store.set('opened',JSON.stringify(opened));grid();if(opened.length===12)track('all_opened')}})};
+stage(C[i%6],`<h2>${l[0]}: ${l[1]}</h2>`+l[2].split('\n\n').map(p=>`<p>${p}</p>`).join(''),()=>{track('letter_viewed',i+1);if(!opened.includes(i)){opened.push(i);grid();if(opened.length===12)track('all_opened')}})};
 $('replyEnv').onclick=()=>{track('reply_opened');
 stage('#E6DDF5',`<h2>A Letter From You To Me ♡</h2><p>Tell me anything you want. Your feelings, your favourite memories, things you never said. I'll keep your words close to my heart.</p><form id="f"><input id="t" maxlength="200" placeholder="Title (optional)"><input id="n" maxlength="100" placeholder="Your name (optional)"><textarea id="m" rows="10" required maxlength="100000" placeholder="My dearest love, I want to tell you..."></textarea><div id="count">0 characters</div><button class="btn" id="send">SEND MY LETTER ♡</button><p id="err" role="alert"></p></form>`,()=>{
 let started=false;$('m').value=store.get('draft')||'';
