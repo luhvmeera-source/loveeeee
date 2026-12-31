@@ -90,7 +90,7 @@ const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let sid=store.get('sid');if(!sid){sid=crypto.randomUUID();store.set('sid',sid)}
 let opened=[]; // every visit starts with all envelopes sealed
-function track(type,letter){if(db)db.from('website_events').insert({session_id:sid,event_type:type,letter:letter??null}).then(()=>{})}
+function track(type,letter){if(db)db.from('website_events').insert({session_id:sid,event_type:type,letter:letter??null}).then(({error})=>{if(error)console.warn('track failed:',error.message)})}
 function hearts(){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fall';s.textContent=['♡','🌸','♥'][i%3];s.style.left=Math.random()*96+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.append(s);setTimeout(()=>s.remove(),7000)}}
 function grid(){$('grid').innerHTML=L.map((l,i)=>`<button class="card glass ${opened.includes(i)?'done':''}" data-i="${i}"><div class="env" style="--c:${C[i%6]}"><div class="flap"></div><div class="seal">♡</div><span class="flower">✿</span><span class="stamp">${i+1}</span></div><b>${l[0]}</b><span class="hint">Break the seal</span></button>`).join('');
 if(opened.length===12)$('turn').style.display='block'}
