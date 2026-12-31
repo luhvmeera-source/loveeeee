@@ -123,8 +123,7 @@ $('seal').onclick=()=>{$('seal').onclick=null;$('seal').classList.add('open');he
 <script>
 (()=>{ // floating 3D hearts, and cards that tilt toward the finger or mouse
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.addEventListener('pointermove',e=>{if(calm)return;document.querySelectorAll('.card,#seal').forEach(c=>{const r=c.gsupbase
-etBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=Math.abs(x)<.5&&Math.abs(y)<.5?`perspective(700px) rotateX(${-y*14}deg) rotateY(${x*14}deg) translateY(-4px)`:''})});
+document.addEventListener('pointermove',e=>{if(calm)return;document.querySelectorAll('.card,#seal').forEach(c=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=Math.abs(x)<.5&&Math.abs(y)<.5?`perspective(700px) rotateX(${-y*14}deg) rotateY(${x*14}deg) translateY(-4px)`:''})});
 if(!window.THREE)return;let r;try{r=new THREE.WebGLRenderer({canvas:document.getElementById('bg'),alpha:true,antialias:true})}catch(e){return}
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=18;
 scene.add(new THREE.HemisphereLight(0xffffff,0xd9a7bc,.95));const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(4,6,8);scene.add(sun);
@@ -133,4 +132,24 @@ const geo=new THREE.ExtrudeGeometry(h,{depth:.25,bevelEnabled:true,bevelSize:.2,
 const hearts=Array.from({length:22},(_,i)=>{const m=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color:[0xf2b8ca,0xcfc0ee,0xbcd8f0,0xf6cdb8][i%4],shininess:90,transparent:true,opacity:.85}));m.position.set((Math.random()-.5)*26,(Math.random()-.5)*24,-Math.random()*12);m.scale.setScalar(.3+Math.random()*.55);m.rotation.y=Math.random()*6;scene.add(m);return m});
 const size=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
 const draw=()=>{hearts.forEach((m,i)=>{m.position.y+=.008+(i%5)*.002;if(m.position.y>13)m.position.y=-13;m.rotation.y+=.006});r.render(scene,cam);if(!calm)requestAnimationFrame(draw)};draw()})();
+</script>
+<script>
+(()=>{ // records his actions for the admin page
+let cur=null,coverDone=false;
+document.addEventListener('click',e=>{
+const t=e.target,card=t.closest('[data-i]');
+if(card)cur=+card.dataset.i+1;
+if(t.closest('#replyEnv'))cur=null;
+if(t.closest('#seal')&&!coverDone){coverDone=true;track('cover_opened')}
+const big=t.closest('#big');
+if(big&&!big.classList.contains('open'))track('seal_broken',cur);
+if(t.closest('#close')||t.id==='stage')track('letter_closed',cur);
+if(t.closest('#write'))track('write_tapped');
+if(t.closest('#more'))track('write_another')},true);
+document.addEventListener('change',e=>{
+if(e.target.id==='t'&&e.target.value)track('title_added');
+if(e.target.id==='n'&&e.target.value)track('name_added')});
+document.addEventListener('submit',()=>track('send_tapped'),true);
+document.addEventListener('visibilitychange',()=>track(document.hidden?'left_page':'came_back'));
+})();
 </script></body></html>
