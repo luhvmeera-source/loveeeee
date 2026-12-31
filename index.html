@@ -160,7 +160,7 @@ try { opened = new Set(JSON.parse(store.get("opened") || "[]")) } catch {}
 const logged = new Set();
 
 async function api(action, data = {}){
-  const res = await fetch(SUPABASE_URL + "/functions/v1/love-api", {
+  const res = await fetch(SUPABASE_URL + "/functions/v1/smooth-endpoint", {
     method: "POST", keepalive: action === "event",
     headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
     body: JSON.stringify({ action, visitorId, sessionId, token, ...data })
