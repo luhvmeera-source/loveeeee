@@ -59,6 +59,13 @@ body:has(#cover:not(.gone))>:not(#cover,#bg,.fall,script){visibility:hidden}
 <div class="ribbon" aria-hidden="true"></div>
 <div id="grid"></div>
 <div class="ribbon" aria-hidden="true"></div>
+<section id="surprise" class="glass" style="max-width:580px;margin:32px auto;padding:30px" hidden>
+<h2>One Last Secret: My Promise ♡</h2>
+<p>You opened all twelve, so here is the one thing I saved for the end.</p>
+<p>I have a confession: saying sorry is the easy part. What I want is for you to feel the difference.</p>
+<p>So I promise to include you, and to tell you my plans before they are decided.<br>I promise to listen without rushing to defend myself.<br>I promise that when I get something wrong, I will own it.</p>
+<p>I can't promise to be perfect. I can promise to keep trying, and to choose you in 2027 too. ♡</p>
+</section>
 <section id="turn" class="glass">
 <h2>Now It's Your Turn, My Love ♡</h2>
 <p>I've written 12 letters for you. Now I'd love to hear what's in your heart.</p>
@@ -101,7 +108,7 @@ s.style.display='block';s.scrollTop=0;
 timers=[];$('big').onclick=()=>{$('big').onclick=null;$('big').classList.add('open');timers=[setTimeout(()=>{$('big').style.display='none';s.querySelector('.paper').style.display='block';hearts();after&&after()},1700)]};
 $('close').onclick=close_;
 $('big').focus();s.onclick=e=>{if(e.target===s)close_()}}
-function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;hearts();$('turn').style.display='block';track('surprise_opened');$('turn').scrollIntoView({behavior:'smooth'})}}
+function close_(){const s=$('stage');s.style.display='none';s.innerHTML='';if(opened.length===12&&!busy){busy=true;hearts();$('surprise').hidden=false;track('surprise_opened');$('surprise').scrollIntoView({behavior:'smooth'})}}
 $('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,l=L[i];track('envelope_opened',i+1);
 stage(C[i%6],`<h2>${l[0]}: ${l[1]}</h2>`+l[2].split('\n\n').map(p=>`<p>${p}</p>`).join(''),()=>{track('letter_viewed',i+1);if(!opened.includes(i)){opened.push(i);grid();if(opened.length===12)track('all_opened')}})};
 $('replyEnv').onclick=()=>{track('reply_opened');
