@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>A Little Secret For You ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#F6DCE5;--lav:#E6DDF5;--blue:#DCEAF6;--cream:#F7EDCF;--mint:#DCEEE4;--peach:#F5DFD2;--ivory:#FFF9F2;--rose:#805C6B}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;color:var(--rose);min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(at 12% 12%,var(--blush),transparent 55%),radial-gradient(at 88% 8%,var(--lav),transparent 50%),radial-gradient(at 80% 85%,var(--blue),transparent 55%),radial-gradient(at 10% 90%,var(--peach),transparent 55%),var(--blush) fixed}
+h1,h2,h3{font-weight:600;line-height:1.2}
+.script{font-family:'Dancing Script',cursive}
+.glass{background:linear-gradient(135deg,rgba(255,249,242,.72),rgba(246,220,229,.42) 45%,rgba(230,221,245,.5));
+ -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.85);border-radius:28px;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -18px 40px rgba(255,255,255,.3),0 20px 50px rgba(128,92,107,.2)}
+.lace{position:relative}
+.lace::before{content:"";position:absolute;inset:10px;border:2px dotted rgba(128,92,107,.3);border-radius:20px;pointer-events:none}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;bottom:-90px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(246,220,229,.35) 45%,rgba(230,221,245,.15));border:1px solid rgba(255,255,255,.8);animation:rise linear infinite}
+#sky i.spark{box-shadow:0 0 10px 4px #fff;background:#fff;animation-name:rise,twinkle;animation-duration:26s,2.5s}
+@keyframes rise{to{transform:translateY(-120vh)}}@keyframes twinkle{50%{opacity:.2}}
+button{font:600 1rem 'Cormorant Garamond',Georgia,serif;color:var(--ivory);background:linear-gradient(135deg,#a0788a,var(--rose));border:1px solid #fff8;border-radius:99px;padding:14px 26px;cursor:pointer;letter-spacing:.06em;box-shadow:0 8px 20px #805c6b44,inset 0 1px #fff6}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+input,textarea{width:100%;font:500 1.1rem 'Cormorant Garamond',Georgia,serif;color:var(--rose);background:rgba(255,249,242,.85);border:1px solid #fff;border-radius:16px;padding:13px 16px;box-shadow:inset 0 2px 8px #805c6b22}
+::placeholder{color:#805c6baa}
+#gate{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;transition:opacity .8s,transform .8s}
+#gate.gone{opacity:0;transform:scale(1.06)}
+.card{width:min(440px,100%);padding:36px 28px;text-align:center}
+.card h1{font-size:2.3rem;margin:18px 0 8px}
+.card p{margin-bottom:18px}
+.card button{width:100%;margin-top:14px}
+#msg{min-height:1.6em;margin:12px 0 0;font-style:italic}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.note{font-size:.9rem;opacity:.85;margin:8px 0 0!important}
+
+/* envelope */
+.env{position:relative;width:100%;aspect-ratio:3/2;perspective:900px;transform-style:preserve-3d}
+.env>span{position:absolute;display:block}
+.back{inset:0;border-radius:10px;background:var(--c);filter:brightness(.93);box-shadow:0 14px 26px #805c6b38}
+.paper{left:8%;right:8%;top:10%;height:80%;background:var(--ivory);border-radius:6px;box-shadow:0 0 8px #805c6b33;z-index:1;transition:transform .8s cubic-bezier(.3,.8,.3,1);
+ background-image:repeating-linear-gradient(transparent 0 13px,#805c6b22 13px 14px)}
+.front{inset:0;z-index:2;border-radius:10px;background:linear-gradient(120deg,#ffffffaa,transparent 40%),var(--c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.laceedge{left:3%;right:3%;bottom:2px;height:12px;z-index:3;background:radial-gradient(circle at 6px 12px,#fff 6px,transparent 7px) 0 0/12px 12px repeat-x}
+.flap{left:0;right:0;top:0;height:62%;z-index:4;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#ffffff99,transparent),var(--c);filter:brightness(.98) drop-shadow(0 3px 4px #805c6b55);transition:transform .8s ease-in-out,z-index 0s .4s}
+.seal{left:50%;top:58%;width:19%;aspect-ratio:1;translate:-50% -50%;z-index:5;border-radius:50%;display:grid!important;place-items:center;color:var(--blush);background:radial-gradient(circle at 35% 30%,#b48798,var(--rose) 70%);box-shadow:0 3px 8px #0003,inset 0 0 0 3px #ffffff33;font-size:1.2rem;transition:transform .5s,opacity .5s}
+.stamp{right:7%;bottom:14%;z-index:3;width:17%;aspect-ratio:4/5;background:var(--ivory);border:3px dotted var(--c);outline:2px solid var(--ivory);display:grid!important;place-items:center;font-size:.85rem;rotate:6deg}
+.flora{left:5%;bottom:10%;z-index:3;font-size:1.3rem;letter-spacing:-3px}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{transform:scale(1.5) rotate(35deg);opacity:0}
+.env.out .paper{transform:translateY(-58%)}
+
+#main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:40px 18px 80px}
+header{text-align:center;padding:34px 20px;margin-bottom:36px}
+header h1{font-size:clamp(2.1rem,7vw,3.6rem)}
+header h2{font-size:1.5rem;margin:6px 0}
+#progress{margin-top:14px;font-style:italic}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:22px 20px 16px;text-align:center;transition:transform .35s;transform-style:preserve-3d}
+.tile:hover,.tile:focus-visible{transform:translateY(-8px) rotateX(6deg)}
+.tile:focus-visible{outline:3px solid var(--rose)}
+.tile h3{margin-top:14px;font-size:1.5rem}
+.tile small{font-size:.95rem}
+.tile.fly{visibility:hidden}
+#yourturn{text-align:center;margin:56px auto 0;max-width:460px;padding:32px 24px}
+#yourturn .tile{width:100%;padding:16px 0 0}
+
+#stage{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(128,92,107,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#flyer{position:absolute;width:min(400px,86vw);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#flyer.fade{opacity:0;transform:translateY(40vh)!important}
+#sheet{position:relative;width:min(620px,100%);max-height:90vh;max-height:90dvh;overflow-y:auto;padding:38px 28px 30px;background:linear-gradient(160deg,var(--ivory),var(--c));transform-origin:top center;animation:unfold 1s cubic-bezier(.2,.7,.3,1) both;perspective:900px}
+@keyframes unfold{0%{transform:perspective(900px) rotateX(-88deg) scaleY(.3);opacity:0}100%{transform:perspective(900px) rotateX(0);opacity:1}}
+#sheet h2{clear:both;padding-top:12px;font-size:2rem;text-align:center;margin-bottom:18px}
+#body{white-space:pre-wrap;line-height:1.65;font-size:1.25rem}
+#close{position:sticky;top:-20px;float:right;margin:-22px -10px 0 0;padding:8px 16px;z-index:2}
+form label{display:block;margin:14px 0 6px;font-weight:600}
+textarea{min-height:220px;resize:vertical;line-height:1.6}
+#count{text-align:right;font-size:.95rem}
+form button{display:block;margin:12px auto 0}
+.fall{position:fixed;top:-30px;z-index:20;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(320deg)}}
+.bigheart{position:fixed;left:50%;top:50%;z-index:30;font-size:7rem;color:var(--rose);pointer-events:none;animation:pop 1.6s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}40%{transform:translate(-50%,-70%) scale(1.2)}100%{transform:translate(-50%,-200%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#sky,.fall,.bigheart{display:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<section id="gate">
+ <form class="card glass lace" id="lock" novalidate>
+  <div class="env" id="gateEnv" style="--c:#F6DCE5;width:200px;margin:0 auto"></div>
+  <h1 class="script">A Little Secret For You ♡</h1>
+  <p>Before entering, unlock something made especially for you.</p>
+  <p aria-hidden="true" style="font-size:2rem;margin:0 0 8px">💗🔒</p>
+  <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter our secret password..." aria-label="Secret password" required>
+  <button id="unlock">UNLOCK MY LOVE LETTERS ♡</button>
+  <p id="msg" role="status"></p>
+  <p class="note">This little site remembers which letters you open, so I know they reached you ♡</p>
+ </form>
+</section>
+
+<main id="main" hidden>
+ <header class="glass lace">
+  <h1 class="script">To My Favourite Person ♡</h1>
+  <h2>12 Letters Before 2026 Ends</h2>
+  <p>A little piece of my heart, written just for you.</p>
+  <p id="progress" role="status"></p>
+ </header>
+ <div id="grid"></div>
+ <section id="yourturn" class="glass lace" hidden>
+  <h2 class="script">Now It's Your Turn, My Love ♡</h2>
+  <button class="tile" id="replyTile" aria-label="Open your reply envelope"></button>
+ </section>
+</main>
+
+<div id="stage" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
+ <div id="flyer"></div>
+ <article id="sheet" class="glass" hidden>
+  <button id="close" type="button">Close ✕</button>
+  <h2 class="script" id="heading"></h2>
+  <div id="body"></div>
+  <form id="reply" hidden>
+   <label for="rt">Title</label><input id="rt" maxlength="120" required>
+   <label for="rn">Your name (optional)</label><input id="rn" maxlength="60">
+   <label for="rc">Your letter</label><textarea id="rc" maxlength="5000" required></textarea>
+   <p id="count">0 / 5000</p>
+   <button id="send">SEND MY LETTER ♡</button>
+   <p id="rmsg" role="status" style="text-align:center;margin-top:12px"></p>
+  </form>
+ </article>
+</div>
+
+<script>
+// ▼▼▼ PASTE YOUR TWO SUPABASE VALUES HERE ▼▼▼
+const SUPABASE_URL = "PASTE_SUPABASE_URL";
+const SUPABASE_KEY = "PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+// ▲▲▲ Never paste the secret / service_role key ▲▲▲
+
+const $ = id => document.getElementById(id);
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const COLOURS = ["#F6DCE5","#E6DDF5","#DCEAF6","#F7EDCF","#DCEEE4","#F5DFD2"];
+const FLOWERS = ["🌸","🌷","🌼","🌹"];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+
+function uuid(){ return crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)); }
+const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
+let visitorId = store.get("visitor") || uuid(); store.set("visitor", visitorId);
+const sessionId = uuid();
+let token = null, letters = [], busy = false, current = null;
+// Only reading progress is remembered. The unlocked state never is.
+let opened = new Set();
+try { opened = new Set(JSON.parse(store.get("opened") || "[]")) } catch {}
+const logged = new Set();
+
+async function api(action, data = {}){
+  const res = await fetch(SUPABASE_URL + "/functions/v1/love-api", {
+    method: "POST", keepalive: action === "event",
+    headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+    body: JSON.stringify({ action, visitorId, sessionId, token, ...data })
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(out.error || "server"), { status: res.status });
+  return out;
+}
+function track(type, month){ api("event", { type, month }).catch(e => console.warn("Activity not saved", e.message)); }
+function once(type, month){ const k = type + (month || ""); if (!logged.has(k)) { logged.add(k); track(type, month); } }
+
+function envelope(i){
+  return `<span class="back"></span><span class="paper"></span><span class="front"></span><span class="laceedge"></span>
+  <span class="flora">${FLOWERS[i%4]}${FLOWERS[(i+1)%4]}</span><span class="stamp">${FLOWERS[(i+2)%4]}<br>26</span><span class="flap"></span><span class="seal">♥</span>`;
+}
+$("gateEnv").innerHTML = envelope(0);
+
+for (let i = 0; i < (calm ? 0 : 26); i++) {
+  const b = document.createElement("i"), size = i < 14 ? 18 + Math.random()*50 : 3;
+  if (i >= 14) b.className = "spark";
+  b.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-delay:-${Math.random()*25}s;` + (i < 14 ? `animation-duration:${18+Math.random()*16}s` : "");
+  $("sky").append(b);
+}
+function petals(){
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement("span"); p.className = "fall"; p.textContent = ["♡","🌸","💗","✿"][i%4];
+    p.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;
+    document.body.append(p); setTimeout(() => p.remove(), 7500);
+  }
+}
+
+$("lock").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy || !$("code").value) return;
+  busy = true; $("unlock").disabled = true; $("msg").textContent = "Opening…";
+  try {
+    const out = await api("unlock", { code: $("code").value.trim() });
+    if (!out.letters || out.letters.length !== 12) throw new Error("letters");
+    token = out.token; letters = out.letters; $("code").value = ""; $("msg").textContent = "";
+    const h = document.createElement("div"); h.className = "bigheart"; h.textContent = "♥"; document.body.append(h); setTimeout(() => h.remove(), 1700);
+    $("gateEnv").classList.add("open"); await wait(600); $("gateEnv").classList.add("out"); await wait(900);
+    $("gate").classList.add("gone"); await wait(800);
+    $("gate").hidden = true; $("main").hidden = false; render(); scrollTo(0,0);
+  } catch (err) {
+    $("msg").textContent = err.message === "wrong" ? "Oops! That's not our little secret ♡"
+      : err.status === 429 ? "Too many tries. Wait 15 minutes, then try again ♡"
+      : "Something went wrong reaching the letters. Please try again ♡";
+    $("code").classList.remove("shake"); void $("code").offsetWidth; $("code").classList.add("shake"); $("code").select();
+  }
+  busy = false; $("unlock").disabled = false;
+});
+
+function render(){
+  $("grid").innerHTML = "";
+  letters.forEach((l, i) => {
+    const t = document.createElement("button");
+    t.className = "tile glass"; t.style.setProperty("--c", COLOURS[i%6]);
+    t.innerHTML = `<div class="env">${envelope(i)}</div><h3 class="script">${MONTHS[i]}</h3><small></small>`;
+    t.querySelector("small").textContent = opened.has(l.month) ? "Opened ♡" : "Sealed for you";
+    t.onclick = () => open(t, i);
+    $("grid").append(t);
+  });
+  update();
+}
+function update(){
+  $("progress").textContent = `${opened.size} of 12 letters opened ♡`;
+  if (opened.size === 12) $("yourturn").hidden = false;
+}
+
+// Lift → centre → flap and seal → slide letter → unfold
+async function open(tile, i){
+  if (busy) return; busy = true; current = tile;
+  const isReply = i < 0, colour = isReply ? COLOURS[0] : COLOURS[i%6];
+  const from = tile.querySelector(".env").getBoundingClientRect();
+  const f = $("flyer");
+  f.className = ""; f.style.cssText = `--c:${colour}`; f.innerHTML = `<div class="env">${envelope(isReply ? 0 : i)}</div>`;
+  $("sheet").hidden = true; $("stage").hidden = false; document.body.style.overflow = "hidden"; tile.classList.add("fly");
+  const to = f.getBoundingClientRect();
+  f.style.transition = "none";
+  f.style.transform = `translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${from.width/to.width}) rotateX(14deg)`;
+  void f.offsetWidth; f.style.transition = ""; f.style.transform = "translateY(40px)";
+  await wait(850);
+  f.firstChild.classList.add("open"); await wait(800);
+  f.firstChild.classList.add("out"); await wait(800);
+  f.classList.add("fade"); await wait(300);
+  f.style.display = "none";
+
+  $("sheet").style.setProperty("--c", colour);
+  $("reply").hidden = !isReply; $("body").hidden = isReply;
+  $("heading").textContent = isReply ? "A Letter From You To Me ♡" : `${MONTHS[i]} — ${letters[i].title}`;
+  if (!isReply) $("body").textContent = letters[i].body;
+  $("sheet").hidden = false; $("sheet").scrollTop = 0; $("close").focus({preventScroll:true});
+  petals(); busy = false;
+
+  if (isReply) { once("final_surprise_opened"); once("reply_opened"); return; }
+  const m = letters[i].month;
+  track("envelope_opened", m);
+  opened.add(m); store.set("opened", JSON.stringify([...opened]));
+  tile.querySelector("small").textContent = "Opened ♡";
+  if (opened.size === 12) once("all_letters_opened");
+  update();
+  $("sheet").dataset.month = m;
+  setTimeout(checkEnd, 4000);
+}
+// "Reached the end" = the bottom of the letter was on screen after a few seconds. It cannot prove every word was read.
+function checkEnd(){
+  const s = $("sheet");
+  if (!$("stage").hidden && !s.hidden && !$("body").hidden && s.scrollTop + s.clientHeight >= s.scrollHeight - 30) once("letter_read_to_end", +s.dataset.month);
+}
+let scrollTimer;
+$("sheet").addEventListener("scroll", () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(checkEnd, 1500) });
+
+function shut(){
+  if (busy) return;
+  $("stage").hidden = true; document.body.style.overflow = "";
+  if (current) { current.classList.remove("fly"); current.focus({preventScroll:true}); }
+}
+$("close").onclick = shut;
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("stage").hidden) shut() });
+
+$("replyTile").style.setProperty("--c", COLOURS[0]);
+$("replyTile").innerHTML = `<div class="env">${envelope(0)}</div>`;
+$("replyTile").onclick = () => open($("replyTile"), -1);
+
+$("rc").addEventListener("input", () => { $("count").textContent = `${$("rc").value.length} / 5000`; });
+$("reply").addEventListener("input", () => once("reply_started"));
+$("reply").addEventListener("submit", async e => {
+  e.preventDefault();
+  const title = $("rt").value.trim(), content = $("rc").value.trim();
+  if (!title || !content) { $("rmsg").textContent = "Please add a title and your letter ♡"; return; }
+  $("send").disabled = true; $("rmsg").textContent = "Sending…";
+  try {
+    await api("message", { title, name: $("rn").value.trim(), content });
+    $("reply").reset(); $("count").textContent = "0 / 5000";
+    $("rmsg").textContent = "Your letter has found its way to me ♡"; petals();
+  } catch (err) {
+    $("rmsg").textContent = err.status === 401 ? "This page has been open a long time. Copy your letter, refresh and unlock again ♡"
+      : err.status === 429 ? "That's a lot of letters! Try again in an hour ♡"
+      : "It didn't send. Your words are still here, please try again ♡";
+  }
+  $("send").disabled = false;
+});
+
+api("visit").catch(() => {});
+</script>
+</body>
+</html>
